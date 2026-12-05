@@ -321,28 +321,27 @@ export const USM_EPICS = [
 ];
 
 export const BUDGET_DATA = {
-  totalPlanned: 65927.19,
-  directCost: 49052.97,
-  contingency12: 5886.36,
-  subtotalWithReserve: 54939.33,
-  admin10: 5493.93,
-  profit10: 5493.93,
+  totalPlanned: 51246.72,
+  directCost: 38130.00,
+  contingency12: 4575.60,
+  subtotalWithReserve: 42705.60,
+  admin10: 4270.56,
+  profit10: 4270.56,
   breakdown: [
     { name: 'Mano de obra (1,740 h)', value: 37600.00, color: '#0F172A' },
-    { name: 'Hardware valorizado', value: 10922.97, color: '#EA580C' },
     { name: 'Servicios (VPS/red)', value: 530.00, color: '#0F766E' },
-    { name: 'Contingencia (12%)', value: 5886.36, color: '#F59E0B' },
-    { name: 'Admin + Utilidad (20%)', value: 10987.86, color: '#64748B' },
+    { name: 'Contingencia (12%)', value: 4575.60, color: '#F59E0B' },
+    { name: 'Admin + Utilidad (20%)', value: 8541.12, color: '#64748B' },
   ],
   byPhase: [
-    { phase: 'F1 Campo y Análisis', labor: 3600, hwSvc: 0 },
-    { phase: 'F2 Requisitos y Diseño', labor: 4400, hwSvc: 0 },
-    { phase: 'F3 Desarrollo Prototipo', labor: 11000, hwSvc: 0 },
-    { phase: 'F4 Integración y Pruebas', labor: 2600, hwSvc: 0 },
-    { phase: 'F5 Piloto y Validación', labor: 2000, hwSvc: 11452.97 },
-    { phase: 'Gestión Transversal', labor: 14000, hwSvc: 0 },
+    { phase: 'F1 Campo y Análisis', labor: 3600, svc: 0 },
+    { phase: 'F2 Requisitos y Diseño', labor: 4400, svc: 0 },
+    { phase: 'F3 Desarrollo Prototipo', labor: 11000, svc: 0 },
+    { phase: 'F4 Integración y Pruebas', labor: 2600, svc: 0 },
+    { phase: 'F5 Piloto y Validación', labor: 2000, svc: 530 },
+    { phase: 'Gestión Transversal', labor: 14000, svc: 0 },
   ],
-  reconciliationNote: 'Sin gastos reales registrados; cifras son proyección a costo planificado. Conciliación doc.: detalle MOD S/ 37,750 vs. S/ 37,600 (dif. S/ 150) y RBS S/ 41,028 vs. S/ 39,028 (dif. S/ 2,000). Transferencia (40 h-p / S/ 840) incluida en horas del plan.',
+  reconciliationNote: 'Presupuesto sin adquisición de hardware (excluido del alcance). Conciliación MOD: S/ 37,600.00 (1,740 h-h) + Servicios S/ 530.00. Transferencia (40 h-p / S/ 840) incluida en horas del plan.',
 };
 
 export interface FmInspectorItem {
@@ -431,22 +430,22 @@ export const FM_INSPECTOR_ITEMS: FmInspectorItem[] = [
 ];
 
 export const EVM_DATA = {
-  bacDirect: 49052.97,
-  bacTotal: 65927.19,
+  bacDirect: 38130.00,
+  bacTotal: 51246.72,
   plannedByStage: [
-    { stage: 'F1 Campo', pvCum: 3600, pvSharePct: 7.3 },
-    { stage: 'F2 Diseño', pvCum: 8000, pvSharePct: 16.3 },
-    { stage: 'F3 Prototipo', pvCum: 19000, pvSharePct: 38.7 },
-    { stage: 'F4 Pruebas', pvCum: 21600, pvSharePct: 44.0 },
-    { stage: 'Gestión (Transv.)', pvCum: 35600, pvSharePct: 72.6 },
-    { stage: 'F5 Piloto (Pend.)', pvCum: 49052.97, pvSharePct: 100.0 },
+    { stage: 'F1 Campo', pvCum: 3600, pvSharePct: 9.4 },
+    { stage: 'F2 Diseño', pvCum: 8000, pvSharePct: 21.0 },
+    { stage: 'F3 Prototipo', pvCum: 19000, pvSharePct: 49.8 },
+    { stage: 'F4 Pruebas', pvCum: 21600, pvSharePct: 56.6 },
+    { stage: 'Gestión (Transv.)', pvCum: 35600, pvSharePct: 93.4 },
+    { stage: 'F5 Piloto (Pend.)', pvCum: 38130.00, pvSharePct: 100.0 },
   ],
   definitions: [
     {
       code: 'PV',
       name: 'Valor Planificado (Planned Value)',
-      formula: 'Presupuesto autorizado al corte (BAC Directo = S/ 49,052.97)',
-      projectLink: 'Hasta F4 + Gestión acumula S/ 35,600.00 (72.6%); F5 Piloto suma S/ 13,452.97 (incluye hardware/servicios).',
+      formula: 'Presupuesto autorizado al corte (BAC Directo = S/ 38,130.00)',
+      projectLink: 'Hasta F4 + Gestión acumula S/ 35,600.00 (93.4%); F5 Piloto suma S/ 2,530.00 (MOD + servicios, sin hardware).',
     },
     {
       code: 'EV',

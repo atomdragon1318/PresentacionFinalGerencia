@@ -26,10 +26,10 @@ export function Slide11CostsRaci() {
   const [chartView, setChartView] = useState<'breakdown' | 'phases'>('breakdown');
   const [roleFilter, setRoleFilter] = useState<RoleFilter>('all');
 
-  // EVM Interactive State (relative to Direct BAC S/ 49,052.97)
+  // EVM Interactive State (relative to Direct BAC S/ 38,130.00, sin hardware)
   const [selectedEvmCode, setSelectedEvmCode] = useState<string>('SPI');
-  const [evPct, setEvPct] = useState<number>(73); // F1-F4 + Gestión completado (~72.6% del directo)
-  const [acPct, setAcPct] = useState<number>(73); // Cap. 15.4: AC = PV referencial al corte
+  const [evPct, setEvPct] = useState<number>(93); // F1-F4 + Gestión completado (~93.4% del directo)
+  const [acPct, setAcPct] = useState<number>(93);
 
   const bac = EVM_DATA.bacDirect; // S/ 49,052.97
   const pvAtCut = 35600; // F1-F4 + Gestión planificado al corte de operación previa al piloto
@@ -76,8 +76,8 @@ export function Slide11CostsRaci() {
     <div className="w-full h-full px-12 py-9 flex flex-col justify-between bg-white">
       <SlideHeader
         eyebrow="10 · RECURSOS, PRESUPUESTO, RACI Y VALOR GANADO"
-        title="Línea Base de Costos (S/ 65,927.19), RACI y Control EVM"
-        subtitle="1,740 h-h (INEI), reserva de contingencia del 12%, responsabilidades RACI y seguimiento mediante PV, EV, AC, SPI y CPI."
+        title="Línea Base de Costos (S/ 51,246.72), RACI y Control EVM"
+        subtitle="1,740 h-h (INEI), servicios (sin hardware), contingencia 12%, RACI y seguimiento mediante PV, EV, AC, SPI y CPI."
         accentColor="teal"
         rightSlot={
           <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
@@ -113,7 +113,7 @@ export function Slide11CostsRaci() {
                   Presupuesto Proyectado: S/ {BUDGET_DATA.totalPlanned.toLocaleString('es-PE', { minimumFractionDigits: 2 })}
                 </div>
                 <div className="text-[11.5px] text-slate-500">
-                  Directo S/ 49,052.97 · Contingencia 12% S/ 5,886.36 · Admin/Util 20%
+                  Directo S/ 38,130.00 · Contingencia 12% S/ 4,575.60 · Admin/Util 20%
                 </div>
               </div>
               <div className="flex items-center gap-1 bg-white p-0.5 rounded-lg border border-slate-200 text-[11px]">
@@ -180,7 +180,7 @@ export function Slide11CostsRaci() {
                     <YAxis tick={{ fontSize: 10.5, fill: '#475569' }} />
                     <Tooltip formatter={(v: number) => `S/ ${v.toLocaleString('es-PE')}`} />
                     <Bar dataKey="labor" name="Mano de obra (S/)" stackId="a" fill="#0F172A" />
-                    <Bar dataKey="hwSvc" name="Hardware + Serv. (S/)" stackId="a" fill="#EA580C" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="svc" name="Servicios (S/)" stackId="a" fill="#0F766E" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               )}
@@ -322,19 +322,19 @@ export function Slide11CostsRaci() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-mono text-[11px] font-bold uppercase text-slate-600">
-                    Simulador EVM sobre BAC Directo (S/ 49,052.97)
+                    Simulador EVM sobre BAC Directo (S/ 38,130.00)
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-1.5 mb-2.5">
                   <button
                     type="button"
                     onClick={() => {
-                      setEvPct(73);
-                      setAcPct(73);
+                      setEvPct(93);
+                      setAcPct(93);
                     }}
                     className="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-semibold cursor-pointer"
                   >
-                    Corte Cap. 15.4 (F1–F4)
+                    Corte F1–F4 (93%)
                   </button>
                   <button
                     type="button"
@@ -349,8 +349,8 @@ export function Slide11CostsRaci() {
                   <button
                     type="button"
                     onClick={() => {
-                      setEvPct(73);
-                      setAcPct(85);
+                      setEvPct(93);
+                      setAcPct(105);
                     }}
                     className="px-2.5 py-1 rounded-lg bg-orange-600 text-white text-[11px] font-semibold cursor-pointer"
                   >
