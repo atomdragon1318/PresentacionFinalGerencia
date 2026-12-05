@@ -89,7 +89,7 @@ export function Slide13Closing() {
 
             <div className="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between">
               <span className="font-mono text-xs text-slate-400">Sustentación Trabajo Final · Grupo 04</span>
-              <span className="font-mono text-xs font-bold text-orange-400">¿PREGUNTAS DEL JURADO?</span>
+              <span className="font-mono text-xs font-bold text-teal-400">UPC · 2026-2</span>
             </div>
           </div>
         </div>
