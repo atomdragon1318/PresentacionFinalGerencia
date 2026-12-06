@@ -63,8 +63,8 @@ export function Slide13Closing() {
                 <span className="font-mono text-[10.5px] text-amber-400 font-bold">PENDIENTE</span>
               </div>
               <div className="flex items-center justify-between bg-slate-800/70 rounded-lg px-3 py-2">
-                <span className="text-slate-300">Cierre vigente (30/11/2026 vs. Hito 10 27/11)</span>
-                <span className="font-mono text-[10.5px] text-slate-300">+3 días</span>
+                <span className="text-slate-300">Fase 1 (91 días: S/ 51,246.72) + Fase 2 (+39 días)</span>
+                <span className="font-mono text-[10.5px] text-slate-300">130 días</span>
               </div>
             </div>
           </div>
@@ -72,17 +72,17 @@ export function Slide13Closing() {
           <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex-1 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-orange-400 mb-2">
-                <Award className="w-4 h-4" /> Proyección Académica y Comercial
+                <Award className="w-4 h-4" /> Propuesta Comercial y Proyección
               </div>
               <ul className="space-y-2 text-xs text-slate-300">
                 <li>
-                  <strong className="text-white">• Continuidad a Tesis (TP1 y TP2):</strong> Marco metodológico y prototipo funcional listo para validación extendida en campo.
+                  <strong className="text-white">• Modelo Comercial Propuesto:</strong> Pago inicial por configuración y capacitación por rol + suscripción por continuidad, mantenimiento y soporte.
                 </li>
                 <li>
-                  <strong className="text-white">• Publicación Científica (Scopus):</strong> Formulación combinada de FJSSP con DAGs y FM de 2.º orden en cocinas familiares.
+                  <strong className="text-white">• Rigor Financiero (Sin VAN aún):</strong> Al finalizar Fase 1 sin flujos comerciales validados, no se presenta VAN ni ROI garantizado; Fase 2 definirá precios con evidencia.
                 </li>
                 <li>
-                  <strong className="text-white">• Escalamiento SaaS / Local:</strong> Arquitectura portable SQLite ↔ Cloudflare D1 lista para múltiples locales.
+                  <strong className="text-white">• Continuidad Académica:</strong> Transición a Tesis (TP1/TP2) y validación comparable en restaurante de San Miguel.
                 </li>
               </ul>
             </div>

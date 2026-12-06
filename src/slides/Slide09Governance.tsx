@@ -12,7 +12,7 @@ export function Slide09Governance() {
       <SlideHeader
         eyebrow="08 · DIRECCIÓN Y CONTROL DEL PROYECTO"
         title="Enfoque Híbrido (PMBOK + Scrum) e Hitos de Control"
-        subtitle="Cronograma maestro de 15 semanas (01/09/2026 → 27/11/2026 planificado / 30/11/2026 acordado) gobernado por 10 Hitos y Stage-Gates."
+        subtitle="Horizonte de 130 días calendario: Fase 1 (91 días · 01/09–30/11/2026) + Fase 2 (39 días validación/ajustes), gobernado por 10 Hitos."
         accentColor="teal"
       />
 

@@ -74,7 +74,7 @@ export function MiniKdsPreview() {
               role === 'mozo' ? 'bg-orange-600 text-white' : 'text-slate-300 hover:bg-slate-700'
             }`}
           >
-            <UtensilsCrossed className="w-3.5 h-3.5" /> Mozo
+            <UtensilsCrossed className="w-3.5 h-3.5" /> Mozo (Valeria)
           </button>
           <button
             type="button"
@@ -83,7 +83,7 @@ export function MiniKdsPreview() {
               role === 'cocinero' ? 'bg-orange-600 text-white' : 'text-slate-300 hover:bg-slate-700'
             }`}
           >
-            <Flame className="w-3.5 h-3.5" /> Cocinero (Parrilla)
+            <Flame className="w-3.5 h-3.5" /> Cocinero (Lucía · Parrilla)
           </button>
           <button
             type="button"
@@ -92,7 +92,7 @@ export function MiniKdsPreview() {
               role === 'jefe' ? 'bg-orange-600 text-white' : 'text-slate-300 hover:bg-slate-700'
             }`}
           >
-            <ChefHat className="w-3.5 h-3.5" /> Jefe de Cocina
+            <ChefHat className="w-3.5 h-3.5" /> Jefe (Gastón)
           </button>
         </div>
 

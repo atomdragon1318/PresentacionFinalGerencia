@@ -5,8 +5,9 @@ import { FmEtaPlayground } from '../components/interactive/FmEtaPlayground';
 import { BASELINE_REFERENCE, FM_INSPECTOR_ITEMS } from '../data/projectData';
 
 export function Slide06FactorizationMachines() {
-  const { fmModel } = BASELINE_REFERENCE;
+  const { fmModel, fmSqliteCopy } = BASELINE_REFERENCE;
   const [selectedItemId, setSelectedItemId] = useState<string>('r2');
+  const [modelVer, setModelVer] = useState<'sqlite' | 'baseline'>('sqlite');
 
   const selectedItem =
     FM_INSPECTOR_ITEMS.find((item) => item.id === selectedItemId) ?? FM_INSPECTOR_ITEMS[0]!;
@@ -18,32 +19,33 @@ export function Slide06FactorizationMachines() {
     { id: 'minR2Threshold', label: 'minR²Threshold', val: String(fmModel.config.minR2Threshold) },
   ];
 
+  const isSqlite = modelVer === 'sqlite';
   const metricCards = [
     {
       id: 'r2',
-      value: String(fmModel.r2),
-      label: 'Coeficiente R² (meta ≥ 0.85)',
-      baseCls: 'bg-teal-50/80 border-teal-200 text-teal-950',
-      subCls: 'text-teal-800',
+      value: isSqlite ? String(fmSqliteCopy.r2) : String(fmModel.r2),
+      label: isSqlite ? 'Coeficiente R² (meta ≥ 0.85 · falta)' : 'Coeficiente R² (meta ≥ 0.85)',
+      baseCls: isSqlite ? 'bg-amber-50/80 border-amber-200 text-amber-950' : 'bg-teal-50/80 border-teal-200 text-teal-950',
+      subCls: isSqlite ? 'text-amber-800' : 'text-teal-800',
     },
     {
       id: 'mape',
-      value: `${fmModel.mapePct}%`,
+      value: isSqlite ? `${fmSqliteCopy.mapePct}%` : `${fmModel.mapePct}%`,
       label: 'MAPE (meta < 15%)',
       baseCls: 'bg-orange-50/80 border-orange-200 text-orange-950',
       subCls: 'text-orange-800',
     },
     {
       id: 'mae',
-      value: `${fmModel.maeMin}m`,
-      label: `MAE FM (vs ${fmModel.baselineMaeMin}m base)`,
+      value: isSqlite ? `${fmSqliteCopy.maeMin}m` : `${fmModel.maeMin}m`,
+      label: isSqlite ? 'MAE en copia SQLite (min)' : `MAE FM (vs ${fmModel.baselineMaeMin}m base)`,
       baseCls: 'bg-white border-slate-200 text-slate-900',
       subCls: 'text-slate-600',
     },
     {
       id: 'mae_red',
-      value: '-52.5%',
-      label: 'Reducción de MAE vs promedio',
+      value: isSqlite ? '240 + 716' : '-52.5%',
+      label: isSqlite ? 'Reg. sintéticos + externos' : 'Reducción de MAE vs promedio',
       baseCls: 'bg-slate-900 border-slate-800 text-white',
       subCls: 'text-slate-300',
     },
@@ -100,10 +102,27 @@ export function Slide06FactorizationMachines() {
           {/* Clickable Result Metrics */}
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex-1 flex flex-col justify-between min-h-0">
             <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
-                  Resultados {fmModel.version} ({fmModel.trainingRowsCount} filas + dataset)
-                </span>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="flex items-center gap-1 bg-white p-0.5 rounded-lg border border-slate-200 text-[10.5px]">
+                  <button
+                    type="button"
+                    onClick={() => setModelVer('sqlite')}
+                    className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
+                      isSqlite ? 'bg-slate-900 text-white' : 'text-slate-600'
+                    }`}
+                  >
+                    SQLite (240+716)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setModelVer('baseline')}
+                    className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${
+                      !isSqlite ? 'bg-teal-700 text-white' : 'text-slate-600'
+                    }`}
+                  >
+                    fm-v1.0 (240)
+                  </button>
+                </div>
                 <span className="font-mono text-[10px] text-orange-600 font-semibold">Clic en métrica</span>
               </div>
               <div className="grid grid-cols-2 gap-2">

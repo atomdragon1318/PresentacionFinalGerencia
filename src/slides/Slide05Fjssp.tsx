@@ -11,11 +11,11 @@ export function Slide05Fjssp() {
       />
 
       {/* Top algorithmic rules strip */}
-      <div className="grid grid-cols-4 gap-3 mb-4">
-        <KpiChip value="-1.5 min" label="Bono continuidad de lote (batchKey)" tone="orange" />
-        <KpiChip value="5 min" label="Brecha objetivo entre oleadas (Entrada→Fondo)" tone="teal" />
-        <KpiChip value="120 ms" label="Presupuesto máx. de replanificación" tone="dark" />
-        <KpiChip value="Locked" label="Operaciones en_curso no se reasignan" tone="neutral" />
+      <div className="grid grid-cols-4 gap-3 mb-3">
+        <KpiChip value="6 platos / 14 ops" label="Base SQLite (ej. Parrillada 22m)" tone="neutral" />
+        <KpiChip value="40 → 22m (-45%)" label="Ejemplo ilustrativo (18m espera)" tone="orange" />
+        <KpiChip value="120 ms / -1.5m" label="Budget replan y bono batchKey" tone="teal" />
+        <KpiChip value="Límites" label="No amplía parrilla ni reemplaza registro" tone="dark" />
       </div>
 
       {/* Interactive Gantt Comparison */}

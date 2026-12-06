@@ -135,7 +135,8 @@ export const OBJECTIVES_DATA = {
       kpis: ['Satisfacción ≥ 90% y SUS > 80 pts', 'MAPE en vivo < 15% (MAE en min)', 'Reducción ≥ 20% dispersión por mesa'],
     },
   ],
-  stations: ['Parrilla', 'Freidora', 'Plancha', 'Fríos / Ensaladas', 'Emplatado'],
+  stations: ['Parrilla', 'Freidora', 'Plancha', 'Fríos / Emplatado'],
+  stationsNote: 'Copia SQLite entregada: 4 estaciones (el diseño teórico separa Emplatado como 5.ª estación).',
   inScope: [
     'Módulo de acceso ligero por PIN/perfil y roles (Mozo, Cocinero, Jefe de Cocina, Admin)',
     'Recepción e ingesta de comandas en tiempo real vía WebSockets (< 2.0 s)',
@@ -172,6 +173,15 @@ export const BASELINE_REFERENCE = {
       regV: 0.012,
       minR2Threshold: 0.45,
     },
+  },
+  fmSqliteCopy: {
+    version: 'SQLite entregada',
+    internalSyntheticRows: 240,
+    externalRows: 716,
+    r2: 0.8065,
+    mapePct: 14.21,
+    maeMin: 1.003,
+    note: 'Datos sintéticos (240) + externos (716); no equivalen a cronometrajes propios en San Miguel. R² = 0.8065 aún no alcanza meta 0.85.',
   },
   rushHourDemo: {
     scenarioId: 'demo_turno_hora_punta',
@@ -341,7 +351,7 @@ export const BUDGET_DATA = {
     { phase: 'F5 Piloto y Validación', labor: 2000, svc: 530 },
     { phase: 'Gestión Transversal', labor: 14000, svc: 0 },
   ],
-  reconciliationNote: 'Presupuesto sin adquisición de hardware (excluido del alcance). Conciliación MOD: S/ 37,600.00 (1,740 h-h) + Servicios S/ 530.00. Transferencia (40 h-p / S/ 840) incluida en horas del plan.',
+  reconciliationNote: 'Presupuesto Fase 1 sin hardware (91 días: 01/09–30/11/2026). Las 1,740 h-h son estimación presupuestal; Fase 2 (+39 días, total 130 días) pendiente de estimación.',
 };
 
 export interface FmInspectorItem {

@@ -76,8 +76,8 @@ export function Slide11CostsRaci() {
     <div className="w-full h-full px-12 py-9 flex flex-col justify-between bg-white">
       <SlideHeader
         eyebrow="10 · RECURSOS, PRESUPUESTO, RACI Y VALOR GANADO"
-        title="Línea Base de Costos (S/ 51,246.72), RACI y Control EVM"
-        subtitle="1,740 h-h (INEI), servicios (sin hardware), contingencia 12%, RACI y seguimiento mediante PV, EV, AC, SPI y CPI."
+        title="Fase 1: S/ 51,246.72 (sin hardware) · RACI y EVM"
+        subtitle="91 días Fase 1 (1,740 h-h estimación presupuestal, +12% contingencia) + 39 días Fase 2 (pendiente) = 130 días."
         accentColor="teal"
         rightSlot={
           <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">

@@ -14,26 +14,26 @@ export function Slide07KdsRoles() {
         {/* Left: Role summary cards */}
         <div className="col-span-4 flex flex-col justify-between gap-3">
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
-            <div className="font-mono text-[11px] font-bold text-orange-600 uppercase">01 · Mozo (Salón)</div>
+            <div className="font-mono text-[11px] font-bold text-orange-600 uppercase">01 · Mozo (Valeria / Javier)</div>
             <div className="font-display font-bold text-sm text-slate-900 mt-0.5">Captura digital y estado de mesa</div>
             <p className="text-xs text-slate-600 mt-1">
-              Asigna mesa (libre → ocupada), platos y notas; soporta cola offline ante caídas Wi-Fi.
+              Registra mesa, comensales, platos y observaciones; la comanda llega a cocina al instante sin papel.
             </p>
           </div>
 
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
-            <div className="font-mono text-[11px] font-bold text-teal-700 uppercase">02 · Cocinero (Estación)</div>
-            <div className="font-display font-bold text-sm text-slate-900 mt-0.5">Cola filtrada + botón único</div>
+            <div className="font-mono text-[11px] font-bold text-teal-700 uppercase">02 · Cocineros (4 Estaciones SQLite)</div>
+            <div className="font-display font-bold text-sm text-slate-900 mt-0.5">Lucía · Diego · Sofía · Andrés</div>
             <p className="text-xs text-slate-600 mt-1">
-              Filtra por estación asignada; al pulsar «Iniciar» bloquea la tarea y al «Completar» replanifica en &lt; 120 ms.
+              Parrilla, Freidora, Plancha y Fríos/Emplatado: cada uno ve solo su cola, inicia (bloquea) y completa.
             </p>
           </div>
 
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
-            <div className="font-mono text-[11px] font-bold text-slate-700 uppercase">03 · Jefe de Cocina & Admin</div>
-            <div className="font-display font-bold text-sm text-slate-900 mt-0.5">FJSSP vs. FIFO, Demo y Excepciones</div>
+            <div className="font-mono text-[11px] font-bold text-slate-700 uppercase">03 · Jefe (Gastón/Carlos), Mateo y Rosa</div>
+            <div className="font-display font-bold text-sm text-slate-900 mt-0.5">Supervisión, Admin y Dueña</div>
             <p className="text-xs text-slate-600 mt-1">
-              Supervisa semáforo de sincronía por mesa, aprueba excepciones (urgencia/cambio) y capacita con Modo Demo ≤ 3m.
+              Jefe supervisa flujo global y excepciones; Mateo (Admin) y Rosa (Dueña) monitorean control operativo.
             </p>
           </div>
         </div>

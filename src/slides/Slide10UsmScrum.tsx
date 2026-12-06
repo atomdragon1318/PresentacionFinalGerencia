@@ -11,17 +11,17 @@ export function Slide10UsmScrum() {
     <div className="w-full h-full px-12 py-9 flex flex-col justify-between bg-white">
       <SlideHeader
         eyebrow="09 · ALCANCE ÁGIL Y EJECUCIÓN DE SPRINTS"
-        title="User Story Mapping (18 HUs / 89 pts) y Burn-down Sprint 1"
-        subtitle="Priorización MoSCoW (7 Must, 7 Should, 2 Could, 2 Won't) con 29 elementos de trazabilidad (18 HUs + 5 RNF + 6 RP)."
+        title="User Story Mapping y Burn-down Sprint 1"
+        subtitle="Matriz original: 18 HUs (89 pts) + 5 RNF + 6 RP (29 trazables). Backlog de implementación: 30 pts (Sprint 1) + 28 pts (Sprint 2)."
       />
 
       <div className="grid grid-cols-12 gap-5 flex-1 min-h-0">
         {/* Left: USM & MoSCoW */}
         <div className="col-span-5 flex flex-col justify-between gap-3">
           <div className="grid grid-cols-3 gap-2.5">
-            <KpiChip value="66.67%" label="Cobertura MVP (12/18)" tone="orange" />
-            <KpiChip value="33.33%" label="Release 2 (6/18)" tone="teal" />
-            <KpiChip value="30 + 28" label="Pts Sprint 1 + Sprint 2" tone="dark" />
+            <KpiChip value="89 pts" label="Matriz original (18 HUs)" tone="orange" />
+            <KpiChip value="30 + 28" label="Backlog impl. (S1 + S2)" tone="dark" />
+            <KpiChip value="66.67%" label="Cobertura MVP (12/18)" tone="teal" />
           </div>
 
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex-1 flex flex-col justify-between">

@@ -109,9 +109,11 @@ export function Slide03ObjectivesScope() {
               </div>
             </div>
 
-            <div className="mt-3 pt-3 border-t border-teal-200/70 flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase text-teal-900 font-semibold">5 Estaciones configuradas:</span>
-              <div className="flex items-center gap-1.5">
+            <div className="mt-3 pt-3 border-t border-teal-200/70 flex items-center justify-between gap-2">
+              <span className="font-mono text-[11px] uppercase text-teal-900 font-semibold" title={OBJECTIVES_DATA.stationsNote}>
+                4 estaciones SQLite (5 en diseño):
+              </span>
+              <div className="flex items-center gap-1.5 flex-wrap justify-end">
                 {OBJECTIVES_DATA.stations.map((st) => (
                   <span key={st} className="px-2 py-0.5 rounded-md bg-white border border-teal-200 font-mono text-[11px] text-teal-900">
                     {st}
