@@ -14,14 +14,9 @@ export function Slide01PhasesHitos() {
         title="Cocina Flujo: Fases (91 + 39 días), Backlog e Hitos"
         subtitle="Horizonte de 130 días calendario: Fase 1 de desarrollo e integración (S/ 51,246.72 sin hardware) + Fase 2 de validación operativa."
         rightSlot={
-          <div className="flex items-center gap-1.5 font-mono text-[11px]">
-            <span className="px-2.5 py-1 rounded-full bg-slate-900 text-white font-semibold flex items-center gap-1">
-              <Users className="w-3 h-3 text-orange-400" /> Italo (Fases/Hitos)
-            </span>
-            <span className="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 font-semibold">
-              Guillermo (HUs/Sprints)
-            </span>
-          </div>
+          <span className="px-3 py-1 rounded-full bg-slate-900 text-white font-mono text-[11px] font-semibold inline-flex items-center gap-1.5">
+            <Users className="w-3.5 h-3.5 text-orange-400" /> Expone: @Okami (Italo)
+          </span>
         }
       />
 

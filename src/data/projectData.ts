@@ -7,13 +7,13 @@ export interface SlideMeta {
 }
 
 export const SLIDES_META: SlideMeta[] = [
-  { id: 1, slug: 'fases-sprints-hitos', eyebrow: '01 · FASES, SPRINTS, HISTORIAS DE USUARIO E HITOS', title: 'Fases (91 + 39 días), Sprints, HUs e Hitos', theme: 'light' },
-  { id: 2, slug: 'costos-horas-evm', eyebrow: '02 · HORAS DEL EQUIPO, COSTOS POR FASE Y EVM', title: 'Costos (S/ 51,246.72), Horas y Valor Ganado', theme: 'light' },
-  { id: 3, slug: 'riesgos', eyebrow: '03 · GESTIÓN DE RIESGOS Y CONTINGENCIA', title: 'Riesgos del Proyecto y Mitigación', theme: 'light' },
-  { id: 4, slug: 'tiempos-demanda', eyebrow: '04 · TIEMPOS SQLITE, HORARIOS PUNTA Y EJEMPLO 45%', title: 'Tiempos por Platillo, Demanda en Lima y 45%', theme: 'light' },
-  { id: 5, slug: 'limites-reduccion', eyebrow: '05 · SUSTENTACIÓN TÉCNICA DE LÍMITES', title: '¿Por qué la reducción no supera el 45%?', theme: 'light' },
-  { id: 6, slug: 'flujo-roles', eyebrow: '06 · DEMOSTRACIÓN EN VIVO POR ROLES Y TURNOS', title: 'Flujo de Cocina Flujo por Roles', theme: 'light' },
-  { id: 7, slug: 'valor-venta-cierre', eyebrow: '07 · PROPUESTA DE VALOR, COMERCIALIZACIÓN Y CIERRE', title: 'Por qué Sirve, Cómo se Vende y Cierre Fase 1', theme: 'dark' },
+  { id: 1, slug: 'sprint-cronograma-presupuesto', eyebrow: '01 · @OKAMI (ITALO) · SPRINT, CRONOGRAMA Y PRESUPUESTO TOTAL', title: 'Sprint, Cronograma (91 + 39 d) y Presupuesto', theme: 'light' },
+  { id: 2, slug: 'costos-guillermo', eyebrow: '02 · @GUILLERMO · COSTOS, HORAS DEL EQUIPO Y EVM', title: 'Costos Detallados (S/ 51,246.72) y EVM', theme: 'light' },
+  { id: 3, slug: 'riesgos-leonardo', eyebrow: '03 · @LEONARDO · GESTIÓN DE RIESGOS', title: 'Riesgos del Proyecto y Mitigaciones', theme: 'light' },
+  { id: 4, slug: 'tiempos-demanda-okami', eyebrow: '04 · @OKAMI (ITALO) · TIEMPOS SQLITE, 45% Y HORARIOS', title: 'Tiempos por Platillo, 45% y Horarios Lima', theme: 'light' },
+  { id: 5, slug: 'limites-leonardo', eyebrow: '05 · @LEONARDO · LÍMITES DE LA REDUCCIÓN (≤ 45%)', title: '¿Por qué no supera el 45%? Sustentación', theme: 'light' },
+  { id: 6, slug: 'ml-fjssp-guillermo', eyebrow: '06 · @GUILLERMO · DATASET, FJSSP Y MACHINE LEARNING', title: 'Algoritmo FJSSP y ML (Simulador Interactivo)', theme: 'light' },
+  { id: 7, slug: 'flujo-venta-okami', eyebrow: '07 · @OKAMI (ITALO) · FLUJO POR ROLES Y PROPUESTA DE COMPRA', title: 'Flujo por Roles/Turnos y Por qué Comprarla', theme: 'dark' },
 ];
 
 export const PROJECT_INFO = {

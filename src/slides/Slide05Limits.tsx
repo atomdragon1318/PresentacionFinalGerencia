@@ -22,13 +22,9 @@ export function Slide05Limits() {
         title="¿Por qué la reducción no supera indefinidamente el 45%?"
         subtitle="Italo aclara que el 45% no es universal; Guillermo sustenta los límites físicos y operativos; Leonardo explica la dependencia del registro oportuno."
         rightSlot={
-          <div className="flex items-center gap-1 font-mono text-[10.5px]">
-            <span className="px-2 py-1 rounded bg-slate-900 text-white font-semibold">Italo</span>
-            <span className="text-slate-400">→</span>
-            <span className="px-2 py-1 rounded bg-teal-700 text-white font-semibold">Guillermo</span>
-            <span className="text-slate-400">→</span>
-            <span className="px-2 py-1 rounded bg-orange-600 text-white font-semibold">Leonardo</span>
-          </div>
+          <span className="px-3 py-1 rounded-full bg-orange-600 text-white font-mono text-[11px] font-semibold">
+            Expone: @Leonardo
+          </span>
         }
       />
 

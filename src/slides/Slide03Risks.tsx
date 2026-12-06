@@ -14,8 +14,8 @@ export function Slide03Risks() {
         title="Riesgos del proyecto: datos, operación, adopción y alcance"
         subtitle="Reserva de contingencia del 12% (S/ 4,575.60) preparada como respaldo preventivo; su existencia no implica gasto ejecutado."
         rightSlot={
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-white font-mono text-[11px] font-semibold">
-            <Users className="w-3.5 h-3.5 text-orange-400" /> Italo → Guillermo (Técnicos) → Leo (Uso/Local)
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-600 text-white font-mono text-[11px] font-semibold">
+            <Users className="w-3.5 h-3.5" /> Expone: @Leonardo
           </span>
         }
       />

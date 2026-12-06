@@ -63,8 +63,8 @@ export function Slide02CostsEvm() {
         accentColor="teal"
         rightSlot={
           <div className="flex items-center gap-2">
-            <span className="hidden xl:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-mono text-[10.5px] font-semibold">
-              <Users className="w-3 h-3 text-orange-600" /> Italo → Guillermo → Leo
+            <span className="hidden xl:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 font-mono text-[10.5px] font-semibold">
+              <Users className="w-3 h-3 text-teal-700" /> Expone: @guillermo
             </span>
             <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
               <button
