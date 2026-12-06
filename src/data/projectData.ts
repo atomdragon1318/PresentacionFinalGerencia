@@ -7,19 +7,13 @@ export interface SlideMeta {
 }
 
 export const SLIDES_META: SlideMeta[] = [
-  { id: 1, slug: 'portada', eyebrow: 'PROYECTO DE INVESTIGACIÓN APLICADA · SAN MIGUEL', title: 'Portada Ejecutiva', theme: 'dark' },
-  { id: 2, slug: 'diagnostico', eyebrow: '01 · DIAGNÓSTICO OPERATIVO Y EVIDENCIA DE CAMPO', title: 'El Cuello de Botella del "Papelito"', theme: 'light' },
-  { id: 3, slug: 'objetivos-alcance', eyebrow: '02 · PROPÓSITO, OBJETIVOS Y FRONTERA FUNCIONAL', title: 'Objetivos (OE1–OE4) y Alcance', theme: 'light' },
-  { id: 4, slug: 'arquitectura', eyebrow: '03 · ARQUITECTURA Y CONCURRENCIA EN TIEMPO REAL', title: 'Arquitectura Cliente-Servidor y Resiliencia', theme: 'light' },
-  { id: 5, slug: 'fjssp', eyebrow: '04 · NÚCLEO ALGORÍTMICO I · PLANIFICACIÓN DE TALLER FLEXIBLE', title: 'FJSSP + Batching + Sincronización por Mesa', theme: 'light' },
-  { id: 6, slug: 'factorization-machines', eyebrow: '05 · NÚCLEO ALGORÍTMICO II · PREDICCIÓN DE ETA', title: 'Factorization Machines de 2.º Orden', theme: 'light' },
-  { id: 7, slug: 'kds-roles', eyebrow: '06 · PROTOTIPO KDS MÓVIL EN ACCIÓN', title: 'Experiencia Táctil por Roles', theme: 'light' },
-  { id: 8, slug: 'evaluacion-840', eyebrow: '07 · EVIDENCIA EXPERIMENTAL Y LECTURA HONESTA', title: 'Evaluación Controlada (840 Corridas)', theme: 'light' },
-  { id: 9, slug: 'gobernanza-hitos', eyebrow: '08 · DIRECCIÓN Y CONTROL DEL PROYECTO', title: 'Enfoque Híbrido (PMBOK + Scrum) e Hitos', theme: 'light' },
-  { id: 10, slug: 'usm-scrum', eyebrow: '09 · ALCANCE ÁGIL Y EJECUCIÓN DE SPRINTS', title: 'User Story Mapping y Burn-down Chart', theme: 'light' },
-  { id: 11, slug: 'costos-raci', eyebrow: '10 · RECURSOS, PRESUPUESTO, RACI Y VALOR GANADO', title: 'Costos, RACI y Control EVM (PV · EV · AC · SPI · CPI)', theme: 'light' },
-  { id: 12, slug: 'riesgos-okr', eyebrow: '11 · RIESGOS, CALIDAD Y RESULTADOS CLAVE', title: 'Matriz de Riesgos y Tablero OKR', theme: 'light' },
-  { id: 13, slug: 'cierre-lecciones', eyebrow: '12 · TRANSFERENCIA, CIERRE Y PROYECCIÓN', title: 'Cierre, Lecciones Aprendidas y Futuro', theme: 'dark' },
+  { id: 1, slug: 'fases-sprints-hitos', eyebrow: '01 · FASES, SPRINTS, HISTORIAS DE USUARIO E HITOS', title: 'Fases (91 + 39 días), Sprints, HUs e Hitos', theme: 'light' },
+  { id: 2, slug: 'costos-horas-evm', eyebrow: '02 · HORAS DEL EQUIPO, COSTOS POR FASE Y EVM', title: 'Costos (S/ 51,246.72), Horas y Valor Ganado', theme: 'light' },
+  { id: 3, slug: 'riesgos', eyebrow: '03 · GESTIÓN DE RIESGOS Y CONTINGENCIA', title: 'Riesgos del Proyecto y Mitigación', theme: 'light' },
+  { id: 4, slug: 'tiempos-demanda', eyebrow: '04 · TIEMPOS SQLITE, HORARIOS PUNTA Y EJEMPLO 45%', title: 'Tiempos por Platillo, Demanda en Lima y 45%', theme: 'light' },
+  { id: 5, slug: 'limites-reduccion', eyebrow: '05 · SUSTENTACIÓN TÉCNICA DE LÍMITES', title: '¿Por qué la reducción no supera el 45%?', theme: 'light' },
+  { id: 6, slug: 'flujo-roles', eyebrow: '06 · DEMOSTRACIÓN EN VIVO POR ROLES Y TURNOS', title: 'Flujo de Cocina Flujo por Roles', theme: 'light' },
+  { id: 7, slug: 'valor-venta-cierre', eyebrow: '07 · PROPUESTA DE VALOR, COMERCIALIZACIÓN Y CIERRE', title: 'Por qué Sirve, Cómo se Vende y Cierre Fase 1', theme: 'dark' },
 ];
 
 export const PROJECT_INFO = {
@@ -604,4 +598,46 @@ export const TRANSFER_ASSETS = [
   { asset: 'Modelo FM y solver FJSSP', delivery: 'Pesos serializados, configuración y scripts', verification: 'Inferencia y plan con entradas conocidas' },
   { asset: 'Manuales y evidencias', delivery: 'Manual usuario, despliegue, OpenAPI y reportes PDF', verification: 'Acta de verificación de entrega' },
   { asset: 'Credenciales y servicios', delivery: 'Entrega por canal separado y rotación de secretos', verification: 'Confirmación de acceso y limpieza' },
+];
+
+export const SQLITE_DISHES = [
+  { dish: 'Causa limeña', ops: 'Armado (4 min) + Emplatado (2 min)', totalWorkMin: 6.0, stations: 'Fríos / Emplatado' },
+  { dish: 'Ceviche clásico', ops: 'Corte y marinado (5 min) + Emplatado (2 min)', totalWorkMin: 7.0, stations: 'Fríos / Emplatado' },
+  { dish: 'Lomo saltado', ops: 'Salteado (6 min) + Papas (5.5 min) + Integración/Emplatado (2 min)', totalWorkMin: 13.5, stations: 'Plancha + Freidora + Empl.' },
+  { dish: 'Milanesa con papas', ops: 'Dorado (6.5 min) + Papas (5.5 min) + Emplatado (1.5 min)', totalWorkMin: 13.5, stations: 'Freidora + Plancha + Empl.' },
+  { dish: 'Parrillada familiar', ops: 'Asado (12 min) + Papas (7 min) + Corte/Emplatado (3 min)', totalWorkMin: 22.0, stations: 'Parrilla + Freidora + Empl.' },
+  { dish: 'Suspiro limeño', ops: 'Servido (2.5 min)', totalWorkMin: 2.5, stations: 'Fríos / Emplatado' },
+];
+
+export const REDUCTION_LIMITS = [
+  {
+    id: 'fisico',
+    title: 'Tiempo físico e inocuidad alimentaria',
+    owner: 'Guillermo',
+    detail: 'El software organiza colas, pero no acelera la cocción térmica ni el sellado de carnes (ej. ~20 min físicos irreductibles en una orden compleja de 40 min).',
+  },
+  {
+    id: 'capacidad',
+    title: 'Capacidad física y equipos',
+    owner: 'Guillermo',
+    detail: 'Cocina Flujo no aumenta el número de hornillas de una parrilla ni reemplaza un equipo averiado durante el turno.',
+  },
+  {
+    id: 'insumos',
+    title: 'Disponibilidad de insumos (Mise en place)',
+    owner: 'Guillermo',
+    detail: 'Si faltan ingredientes pre-cortados o materia prima en cocina, el sistema no puede compensar el desabastecimiento.',
+  },
+  {
+    id: 'layout',
+    title: 'Distribución física y dotación de personal',
+    owner: 'Guillermo',
+    detail: 'Una vez eliminadas las esperas evitables, seguir bajando el tiempo requiere más personal, mejor mise en place o rediseño de cocina.',
+  },
+  {
+    id: 'registro',
+    title: 'Disciplina de registro táctil oportuno',
+    owner: 'Leonardo',
+    detail: 'Si el cocinero marca «Iniciar» o «Completar» mucho después de lo real, FJSSP y FM trabajan con estado desactualizado.',
+  },
 ];

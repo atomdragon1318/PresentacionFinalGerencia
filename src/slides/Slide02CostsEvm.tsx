@@ -14,25 +14,21 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Activity, DollarSign, Info } from 'lucide-react';
+import { Activity, DollarSign, Info, Users } from 'lucide-react';
 import { SlideHeader } from '../components/deck/SlidePrimitives';
-import { BUDGET_DATA, EVM_DATA, PROJECT_INFO, RACI_ROWS } from '../data/projectData';
+import { BUDGET_DATA, EVM_DATA, PROJECT_INFO } from '../data/projectData';
 
-type MainTab = 'budget_raci' | 'evm';
-type RoleFilter = 'all' | 'italo' | 'guillermo' | 'leonardo';
+type MainTab = 'costs' | 'evm';
 
-export function Slide11CostsRaci() {
-  const [mainTab, setMainTab] = useState<MainTab>('budget_raci');
+export function Slide02CostsEvm() {
+  const [mainTab, setMainTab] = useState<MainTab>('costs');
   const [chartView, setChartView] = useState<'breakdown' | 'phases'>('breakdown');
-  const [roleFilter, setRoleFilter] = useState<RoleFilter>('all');
-
-  // EVM Interactive State (relative to Direct BAC S/ 38,130.00, sin hardware)
   const [selectedEvmCode, setSelectedEvmCode] = useState<string>('SPI');
-  const [evPct, setEvPct] = useState<number>(93); // F1-F4 + Gestión completado (~93.4% del directo)
+  const [evPct, setEvPct] = useState<number>(93);
   const [acPct, setAcPct] = useState<number>(93);
 
-  const bac = EVM_DATA.bacDirect; // S/ 49,052.97
-  const pvAtCut = 35600; // F1-F4 + Gestión planificado al corte de operación previa al piloto
+  const bac = EVM_DATA.bacDirect;
+  const pvAtCut = 35600;
 
   const evmCalc = useMemo(() => {
     const ev = Number(((bac * evPct) / 100).toFixed(2));
@@ -58,63 +54,118 @@ export function Slide11CostsRaci() {
 
   const activeEvmDef = EVM_DATA.definitions.find((d) => d.code === selectedEvmCode) ?? EVM_DATA.definitions[0]!;
 
-  const raciBadge = (code: string) => {
-    const styles: Record<string, string> = {
-      R: 'bg-orange-600 text-white',
-      A: 'bg-slate-900 text-white',
-      C: 'bg-teal-100 text-teal-800',
-      I: 'bg-slate-100 text-slate-600',
-    };
-    return (
-      <span className={`inline-flex items-center justify-center w-6 h-6 rounded-md font-mono text-xs font-bold ${styles[code] ?? 'bg-slate-100'}`}>
-        {code}
-      </span>
-    );
-  };
-
   return (
-    <div className="w-full h-full px-12 py-9 flex flex-col justify-between bg-white">
+    <div className="w-full h-full px-12 py-8 flex flex-col justify-between bg-white">
       <SlideHeader
-        eyebrow="10 · RECURSOS, PRESUPUESTO, RACI Y VALOR GANADO"
-        title="Fase 1: S/ 51,246.72 (sin hardware) · RACI y EVM"
-        subtitle="91 días Fase 1 (1,740 h-h estimación presupuestal, +12% contingencia) + 39 días Fase 2 (pendiente) = 130 días."
+        eyebrow="02 · HORAS DEL EQUIPO, COSTOS POR FASE Y CONTROL EVM"
+        title="Fase 1: S/ 51,246.72 (sin hardware) · Horas y Valor Ganado"
+        subtitle="Finalizando Fase 1 (91 días); Fase 2 (+39 días, total 130 días) pendiente de estimación según alcance de validación y soporte."
         accentColor="teal"
         rightSlot={
-          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
-            <button
-              type="button"
-              onClick={() => setMainTab('budget_raci')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition ${
-                mainTab === 'budget_raci' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-white'
-              }`}
-            >
-              <DollarSign className="w-3.5 h-3.5" /> Presupuesto y RACI
-            </button>
-            <button
-              type="button"
-              onClick={() => setMainTab('evm')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition ${
-                mainTab === 'evm' ? 'bg-teal-700 text-white' : 'text-slate-600 hover:bg-white'
-              }`}
-            >
-              <Activity className="w-3.5 h-3.5" /> Control EVM (PV·EV·AC·SPI·CPI)
-            </button>
+          <div className="flex items-center gap-2">
+            <span className="hidden xl:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-mono text-[10.5px] font-semibold">
+              <Users className="w-3 h-3 text-orange-600" /> Italo → Guillermo → Leo
+            </span>
+            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setMainTab('costs')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition ${
+                  mainTab === 'costs' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-white'
+                }`}
+              >
+                <DollarSign className="w-3.5 h-3.5" /> Horas y Costos
+              </button>
+              <button
+                type="button"
+                onClick={() => setMainTab('evm')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition ${
+                  mainTab === 'evm' ? 'bg-teal-700 text-white' : 'text-slate-600 hover:bg-white'
+                }`}
+              >
+                <Activity className="w-3.5 h-3.5" /> Control EVM (PV·EV·AC·SPI·CPI)
+              </button>
+            </div>
           </div>
         }
       />
 
-      {mainTab === 'budget_raci' ? (
+      {mainTab === 'costs' ? (
         <div className="grid grid-cols-12 gap-5 flex-1 min-h-0">
-          {/* Left: Budget Chart & Reconciliation */}
+          {/* Left: Team Hours + Phase 1 vs Phase 2 Table */}
+          <div className="col-span-6 flex flex-col justify-between gap-3 min-h-0">
+            {/* Team Hours Table (Guillermo) */}
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <div className="flex items-center justify-between mb-2">
+                <span className="font-mono text-xs font-bold uppercase text-slate-700">
+                  Esfuerzo Estimado del Equipo: 1,740 horas-hombre
+                </span>
+                <span className="font-mono text-xs font-bold text-teal-700">MOD: S/ 37,600.00</span>
+              </div>
+              <table className="w-full text-left border-collapse bg-white rounded-xl overflow-hidden border border-slate-200">
+                <thead>
+                  <tr className="bg-slate-100 font-mono text-[10.5px] uppercase text-slate-600 border-b border-slate-200">
+                    <th className="py-2 px-3">Integrante / Rol</th>
+                    <th className="py-2 px-2 text-right">Horas</th>
+                    <th className="py-2 px-2 text-right">Tarifa</th>
+                    <th className="py-2 px-3 text-right">Valorización</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-xs">
+                  {PROJECT_INFO.team.map((t) => (
+                    <tr key={t.name}>
+                      <td className="py-2 px-3">
+                        <div className="font-semibold text-slate-900">{t.name}</div>
+                        <div className="text-[11px] text-slate-500">{t.role}</div>
+                      </td>
+                      <td className="py-2 px-2 text-right font-mono">{t.hours} h</td>
+                      <td className="py-2 px-2 text-right font-mono">S/ {t.rate}</td>
+                      <td className="py-2 px-3 text-right font-mono font-bold text-slate-900">
+                        S/ {t.subtotal.toLocaleString('es-PE')}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Phase 1 vs Phase 2 + Leonardo note */}
+            <div className="bg-slate-900 text-white rounded-2xl p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div className="font-mono text-[10.5px] uppercase tracking-wider text-orange-400 font-bold mb-2">
+                  Resumen por Fases (130 días totales · Sin Hardware)
+                </div>
+                <div className="grid grid-cols-2 gap-2.5 text-xs">
+                  <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                    <div className="font-mono text-[11px] text-teal-400 font-bold">FASE 1 · 91 días (Finalizando)</div>
+                    <div className="font-mono text-lg font-extrabold text-white mt-0.5">S/ 51,246.72</div>
+                    <div className="text-[11px] text-slate-300 mt-1">
+                      MOD S/ 37,600 + Serv. S/ 530 + Conting. 12% (S/ 4,575.60) + Admin/Util 20% (S/ 8,541.12).
+                    </div>
+                  </div>
+                  <div className="bg-slate-800/50 border border-slate-700/70 rounded-xl p-3">
+                    <div className="font-mono text-[11px] text-amber-400 font-bold">FASE 2 · +39 días (Validación)</div>
+                    <div className="font-mono text-base font-bold text-amber-300 mt-0.5">Pendiente de estimación</div>
+                    <div className="text-[11px] text-slate-300 mt-1">
+                      Dependerá de pruebas en local, ajustes, soporte y continuidad de servicios.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p className="mt-2.5 pt-2 border-t border-slate-800 text-[11px] text-slate-300">
+                <strong className="text-orange-400">Leonardo:</strong> Sin compra de tabletas; la valorización de horas estimadas y la utilidad comercial no equivalen a desembolsos ya pagados.
+              </p>
+            </div>
+          </div>
+
+          {/* Right: Budget Breakdown Chart */}
           <div className="col-span-6 bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between min-h-0">
             <div className="flex items-center justify-between mb-2">
               <div>
-                <div className="font-mono text-xs font-bold uppercase text-slate-600">
-                  Presupuesto Proyectado: S/ {BUDGET_DATA.totalPlanned.toLocaleString('es-PE', { minimumFractionDigits: 2 })}
+                <div className="font-mono text-xs font-bold uppercase text-slate-700">
+                  Composición Presupuesto Fase 1: S/ 51,246.72
                 </div>
-                <div className="text-[11.5px] text-slate-500">
-                  Directo S/ 38,130.00 · Contingencia 12% S/ 4,575.60 · Admin/Util 20%
-                </div>
+                <div className="text-[11.5px] text-slate-500">Costo Directo S/ 38,130.00 · Subtotal c/ Reserva S/ 42,705.60</div>
               </div>
               <div className="flex items-center gap-1 bg-white p-0.5 rounded-lg border border-slate-200 text-[11px]">
                 <button
@@ -133,23 +184,23 @@ export function Slide11CostsRaci() {
                     chartView === 'phases' ? 'bg-teal-700 text-white' : 'text-slate-600'
                   }`}
                 >
-                  Por Fase
+                  Por Etapa
                 </button>
               </div>
             </div>
 
-            <div className="flex-1 min-h-[230px]">
+            <div className="flex-1 min-h-[240px]">
               {chartView === 'breakdown' ? (
                 <div className="grid grid-cols-12 items-center h-full gap-2">
-                  <div className="col-span-7 h-full min-h-[190px]">
+                  <div className="col-span-7 h-full min-h-[200px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
                           data={BUDGET_DATA.breakdown}
                           dataKey="value"
                           nameKey="name"
-                          innerRadius={52}
-                          outerRadius={82}
+                          innerRadius={56}
+                          outerRadius={88}
                           paddingAngle={2}
                         >
                           {BUDGET_DATA.breakdown.map((entry) => (
@@ -160,9 +211,9 @@ export function Slide11CostsRaci() {
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="col-span-5 space-y-1.5">
+                  <div className="col-span-5 space-y-2">
                     {BUDGET_DATA.breakdown.map((b) => (
-                      <div key={b.name} className="text-[11.5px] flex items-center justify-between gap-2">
+                      <div key={b.name} className="text-xs flex items-center justify-between gap-2">
                         <span className="flex items-center gap-1.5 text-slate-700 truncate">
                           <i className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: b.color }} />
                           {b.name}
@@ -186,88 +237,14 @@ export function Slide11CostsRaci() {
               )}
             </div>
 
-            <div className="mt-2 pt-2 border-t border-slate-200 space-y-1.5">
-              <div className="grid grid-cols-3 gap-2">
-                {PROJECT_INFO.team.map((t) => (
-                  <div key={t.name} className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px]">
-                    <div className="font-semibold text-slate-900 truncate">{t.name.split(' ')[0]} {t.name.split(' ')[1]}</div>
-                    <div className="font-mono text-slate-600">{t.hours}h · S/ {t.subtotal.toLocaleString('es-PE')}</div>
-                  </div>
-                ))}
-              </div>
-              <p className="text-[10.5px] text-slate-500 leading-tight">{BUDGET_DATA.reconciliationNote}</p>
-            </div>
-          </div>
-
-          {/* Right: Interactive RACI Matrix */}
-          <div className="col-span-6 bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between min-h-0">
-            <div className="flex items-center justify-between gap-2 mb-2.5">
-              <span className="font-mono text-xs font-bold uppercase text-slate-600">Matriz RACI (Entregables Clave)</span>
-              <div className="flex items-center gap-1 bg-white p-0.5 rounded-lg border border-slate-200 text-[11px]">
-                {(
-                  [
-                    { id: 'all', label: 'Todos' },
-                    { id: 'italo', label: 'Italo (PM)' },
-                    { id: 'guillermo', label: 'Guillermo (ML)' },
-                    { id: 'leonardo', label: 'Leonardo (UX)' },
-                  ] as const
-                ).map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setRoleFilter(f.id)}
-                    className={`px-2 py-1 rounded font-semibold cursor-pointer ${
-                      roleFilter === f.id ? 'bg-slate-900 text-white' : 'text-slate-600'
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden flex-1">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-slate-100 text-[10.5px] font-mono uppercase text-slate-600 border-b border-slate-200">
-                    <th className="py-2 px-2.5">EDT</th>
-                    <th className="py-2 px-2">Entregable</th>
-                    <th className="py-2 px-2 text-center">Italo</th>
-                    <th className="py-2 px-2 text-center">Guillermo</th>
-                    <th className="py-2 px-2 text-center">Leonardo</th>
-                    <th className="py-2 px-2 text-center">Chef/Admin</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-xs">
-                  {RACI_ROWS.filter((r) => {
-                    if (roleFilter === 'italo') return r.italo === 'R';
-                    if (roleFilter === 'guillermo') return r.guillermo === 'R';
-                    if (roleFilter === 'leonardo') return r.leonardo === 'R';
-                    return true;
-                  }).map((row) => (
-                    <tr key={row.edt} className="hover:bg-slate-50">
-                      <td className="py-1.5 px-2.5 font-mono text-[11px] text-slate-500">{row.edt}</td>
-                      <td className="py-1.5 px-2 font-medium text-slate-800">{row.deliverable}</td>
-                      <td className="py-1.5 px-2 text-center">{raciBadge(row.italo)}</td>
-                      <td className="py-1.5 px-2 text-center">{raciBadge(row.guillermo)}</td>
-                      <td className="py-1.5 px-2 text-center">{raciBadge(row.leonardo)}</td>
-                      <td className="py-1.5 px-2 text-center">{raciBadge(row.cliente)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 font-mono">
-              <span><strong>R</strong> Responsable · <strong>A</strong> Aprobador · <strong>C</strong> Consultado · <strong>I</strong> Informado</span>
-              <span>RBS 6.2</span>
+            <div className="mt-2 pt-2 border-t border-slate-200 text-[11px] text-slate-600">
+              {BUDGET_DATA.reconciliationNote}
             </div>
           </div>
         </div>
       ) : (
-        /* Dedicated EVM Tab: PV, EV, AC, SPI, CPI */
+        /* EVM Tab */
         <div className="grid grid-cols-12 gap-5 flex-1 min-h-0">
-          {/* Left: Interactive Definitions & TF Mapping */}
           <div className="col-span-5 flex flex-col justify-between gap-2.5 min-h-0">
             <div className="grid grid-cols-5 gap-1.5">
               {EVM_DATA.definitions.map((d) => {
@@ -287,43 +264,27 @@ export function Slide11CostsRaci() {
                       {d.code}
                     </div>
                     <div className={`text-[10px] mt-0.5 truncate ${active ? 'text-slate-300' : 'text-slate-500'}`}>
-                      {d.code === 'PV'
-                        ? 'Planificado'
-                        : d.code === 'EV'
-                          ? 'Ganado'
-                          : d.code === 'AC'
-                            ? 'Costo Real'
-                            : d.code === 'SPI'
-                              ? 'Cronograma'
-                              : 'Costos'}
+                      {d.code === 'PV' ? 'Planificado' : d.code === 'EV' ? 'Ganado' : d.code === 'AC' ? 'Costo Real' : d.code === 'SPI' ? 'Cronograma' : 'Costos'}
                     </div>
                   </button>
                 );
               })}
             </div>
 
-            {/* Detail Box for Clicked EVM Variable */}
-            <div className="bg-slate-900 text-white rounded-2xl p-4 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-mono text-xs font-bold text-orange-400 flex items-center gap-1.5">
-                    <Info className="w-3.5 h-3.5" /> {activeEvmDef.code} · {activeEvmDef.name}
-                  </span>
-                </div>
-                <div className="font-mono text-xs bg-slate-950/80 border border-slate-800 rounded-lg px-3 py-1.5 text-teal-300 my-2">
-                  {activeEvmDef.formula}
-                </div>
-                <p className="text-xs text-slate-200 leading-relaxed">{activeEvmDef.projectLink}</p>
+            <div className="bg-slate-900 text-white rounded-2xl p-4">
+              <span className="font-mono text-xs font-bold text-orange-400 flex items-center gap-1.5">
+                <Info className="w-3.5 h-3.5" /> {activeEvmDef.code} · {activeEvmDef.name}
+              </span>
+              <div className="font-mono text-xs bg-slate-950/80 border border-slate-800 rounded-lg px-3 py-1.5 text-teal-300 my-2">
+                {activeEvmDef.formula}
               </div>
+              <p className="text-xs text-slate-200 leading-relaxed">{activeEvmDef.projectLink}</p>
             </div>
 
-            {/* Scenario Controls */}
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex-1 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="font-mono text-[11px] font-bold uppercase text-slate-600">
-                    Simulador EVM sobre BAC Directo (S/ 38,130.00)
-                  </span>
+                <div className="font-mono text-[11px] font-bold uppercase text-slate-600 mb-2">
+                  Simulador EVM sobre BAC Directo (S/ 38,130.00)
                 </div>
                 <div className="flex flex-wrap gap-1.5 mb-2.5">
                   <button
@@ -364,39 +325,24 @@ export function Slide11CostsRaci() {
                       <span>Avance físico aprobado (% EV)</span>
                       <strong>{evPct}% (S/ {evmCalc.ev.toLocaleString('es-PE')})</strong>
                     </div>
-                    <input
-                      type="range"
-                      min={20}
-                      max={100}
-                      value={evPct}
-                      onChange={(e) => setEvPct(Number(e.target.value))}
-                      className="w-full accent-teal-600 cursor-pointer"
-                    />
+                    <input type="range" min={20} max={100} value={evPct} onChange={(e) => setEvPct(Number(e.target.value))} className="w-full accent-teal-600 cursor-pointer" />
                   </div>
                   <div>
                     <div className="flex justify-between font-mono text-[11px] text-slate-700">
                       <span>Costo incurrido simulado (% AC)</span>
                       <strong>{acPct}% (S/ {evmCalc.ac.toLocaleString('es-PE')})</strong>
                     </div>
-                    <input
-                      type="range"
-                      min={20}
-                      max={112}
-                      value={acPct}
-                      onChange={(e) => setAcPct(Number(e.target.value))}
-                      className="w-full accent-orange-600 cursor-pointer"
-                    />
+                    <input type="range" min={20} max={112} value={acPct} onChange={(e) => setAcPct(Number(e.target.value))} className="w-full accent-orange-600 cursor-pointer" />
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right: Live Indices + S-Curve Chart */}
           <div className="col-span-7 flex flex-col justify-between gap-3 min-h-0">
             <div className="grid grid-cols-4 gap-2.5">
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
-                <div className="font-mono text-[10.5px] text-slate-500">PV al corte (F1–F4+Gest.)</div>
+                <div className="font-mono text-[10.5px] text-slate-500">PV al corte</div>
                 <div className="font-mono text-lg font-bold text-slate-900 mt-0.5">S/ {pvAtCut.toLocaleString('es-PE')}</div>
               </div>
               <div className={`rounded-xl p-3 border ${evmCalc.spi >= 1 ? 'bg-teal-50 border-teal-200' : 'bg-amber-50 border-amber-200'}`}>
@@ -421,9 +367,7 @@ export function Slide11CostsRaci() {
 
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex-1 flex flex-col min-h-[250px]">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-xs font-bold uppercase text-slate-700">
-                  Curva S Acumulada (PV · EV · AC por Fase)
-                </span>
+                <span className="font-mono text-xs font-bold uppercase text-slate-700">Curva S Acumulada (PV · EV · AC)</span>
                 <span className="font-mono text-[11px] text-slate-500">
                   SV: S/ {Math.round(evmCalc.sv).toLocaleString('es-PE')} · CV: S/ {Math.round(evmCalc.cv).toLocaleString('es-PE')}
                 </span>

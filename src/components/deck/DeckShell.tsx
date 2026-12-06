@@ -162,7 +162,7 @@ export function DeckShell({
                 <div>
                   <span className="font-mono text-xs uppercase tracking-widest text-orange-400">Índice del Deck</span>
                   <h3 className="font-display text-2xl font-bold text-white mt-0.5">
-                    Cocina Flujo — 13 Diapositivas Interactivas
+                    Cocina Flujo — {slides.length} Diapositivas Interactivas
                   </h3>
                 </div>
                 <button
